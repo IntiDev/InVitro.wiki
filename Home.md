@@ -1,12 +1,12 @@
 ![alt text](http://resource.intidev.info/InVitro/Invitro_logo.png "Logo")
 
-Welcome to the InVitro's wiki!
+**Sistema Gestor de Exámenes para Laboratorios Clínicos**
 
-**Exam Management System for Clinical Laboratories**
+¡Bienvenid@ a nuestra wiki!
 
-In this wiki you can find all the information about our journey to develop this system.
+En esta wiki podrás consultar toda la información sobre nuestro proceso de desarrollo.
 
-The team:
+Integrantes:
 - **Luis Daniel Caraballo Castillo** Frontend Developer
 - **Agustin Moran** Backend Developer
 - **Jeisson Stiven Misnaza Calderón** Backend Developer
