@@ -1,0 +1,1 @@
+Acontinuación se muestran los roles y tareas de los miembros del equipo:
