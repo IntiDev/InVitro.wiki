@@ -14,11 +14,11 @@
 
 |[Ricardo Agustin Morán Rivas](https://github.com/agustinmoranr)|
 |:----|
-| A cargo de: <ul><li>CRUD de usuarios individuales y de exámenes</li><li>Desarrollar Cloud Function para recibir notificaciones en tiempo real</li><li>Código para creación y descargue de resultados en PDF</li></ul>|
+| A cargo de: <ul><li>CRUD de usuarios individuales y de exámenes</li><li>Desarrollar Cloud Function para recibir notificaciones en tiempo real</li><li>Código para creación y descargue de resultados en PDF</li><li>Integración de códigos de los diferentes desarrolladores Backend</li></ul>|
 
 |[Jeisson Misnaza](https://github.com/Jmisnaza)|
 |:----|
-| A cargo de: <ul><li>CRUD de información médica y exámenes</li><li>Organización de endpoints para separar backend de frontend mediante NodeJS</li><li>CRUD de usuarios</li><li>Integración de códigos de los diferentes desarrolladores Backend</li></ul>|
+| A cargo de: <ul><li>CRUD de información médica y exámenes</li><li>Organización de endpoints para separar backend de frontend mediante NodeJS</li><li>CRUD de usuarios</li><li>Integración de códigos de los diferentes desarrolladores Backend</li><li>Diagramas de flujo para los procesos BD</li></ul>|
 
 |[Mauricio Fajardo](https://github.com/MauricioFa)|
 |:----|
