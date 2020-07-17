@@ -24,21 +24,161 @@ Si bien las funcionalidades de Firebase pueden añadirse directamente al Front E
 
 Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar a que el equipo de Front End terminara su parte para probar el código que se iba desarrollando.
 
-# DOCUMENTACIÓN
-# IN-VITRO BACKEND API
-- FEATURES Y RUTAS
-    - Login.
+# DOCUMENTACIÓN IN-VITRO BACKEND API
+- ## FEATURES Y RUTAS ##
+    - ### Login. ###
         - Local: http://localhost:XXXX/login 
         - API: https://invitro-api.herokuapp.com/login
-    - Creación de usuarios.
+    - ### Creación de usuarios. ###
         - Local: http://localhost:XXXX/user 
         - API: https://invitro-api.herokuapp.com/user
-    - Creación de múltiples usuarios mediante archivos .csv.
+    - ### Creación de múltiples usuarios mediante archivos .csv. ###
         - Local: http://localhost:XXXX/uploadcsv 
         - API: https://invitro-api.herokuapp.com/uploadcsv
-    - Creación de consultas y Asignación de exámenes.
+    - ### Creación de consultas y Asignación de exámenes. ###
         - Local: http://localhost:XXXX/consult
         - API: https://invitro-api.herokuapp.com/consult
-    - Cargar de resultados.
+    - ### Cargar de resultados. ###
         - Local: http://localhost:XXXX/result
         - API: https://invitro-api.herokuapp.com/result
+
+## CREACIÓN DE USUARIOS.
+### Peticiones HTTP
+
+### GET user/ 
+
+##### LIST USERS
+
+Un simple llamado GET a la ruta “/user” retornará un arreglo “users” con la información de todos los usuarios. (Sin incluir consultas y exámenes que pudiesen tener asignados). En formato JSON.
+~~~
+{
+"User": [
+    {
+        "id": "MOORO25631EREW25",
+        "UserData": {
+            "lastName": "User",
+            "name": "New",
+            "numberContact": 555555,
+            "email": "newuser@gmail.com",
+            "rol": "Admin",
+            "identityNumber": "MOORO25631EREW25",
+            "userStatus": true,
+            "documentType": "INE"
+        }
+    }
+],
+    "message": "Users listed correctly"
+}
+~~~
+
+##### DONDE: 
+email, name, lastName, numberContact: son información personal del paciente.
+ 
+documentType: Es el tipo de identificación personal con la que el usuario realizará su registro.
+
+identityNumber: Es un número de identificación único presente en el "documentType" del usuario.
+
+rol: Define la función que cumple el usuario dentro de la plataforma. Y sus permisos dentro de la misma.
+
+userStatus: Define si el usuario se encuentra vigente dentro de la plataforma. Los usuarios NO DEBEN ser eliminados. Por lo que se tiene la opción de desactivarlos para denegar su acceso al sitio.
+
+### GET user/userId
+
+##### GET ONE USER
+
+Retorna la información completa de un usuario (es decir, incluye sus consultas y exámenes asignados al paciente).
+
+~~~
+{
+"User": [
+    {
+        "id": "MOORO25631EREW25",
+        "UserData": {
+            "lastName": "User",
+            "name": "New",
+            "numberContact": 555555,
+            "email": "newuser@gmail.com",
+            "rol": "Admin",
+            "identityNumber": "MOORO25631EREW25",
+            "userStatus": true,
+            "documentType": "INE"
+        },
+        "ClinicHistory": [],
+        "Exams": []
+    }
+],
+    "message": "Users listed correctly"
+}
+~~~
+
+### POST user/
+Realiza la creación y autenticación de un usuario en Firebase Authentication y Firestore.
+- Durante la creación de un usuario ocurren múltiples procesos:
+    - Autenticación en firestore con email y contraseña.
+    - Nuevo Documento (con la información contenida en el body de la petición). dentro de la colección “user” en firestore. Tomando el número de identificación “identityNumber” como ID del documento.
+    - Nuevo Documento dentro de la colección “clinicHistory” en firestore. Tomando el número de identificación “identityNumber” como ID del documento.
+    - Nuevo Documento dentro de la colección “exam” en firestore. Tomando el número de identificación “identityNumber” como ID del documento.
+##### Body de la petición.
+~~~
+{
+    "email": "newuser@gmail.com",
+    "name": "New",
+    "lastName": "User",
+    "documentType": "INE",
+    "identityNumber": "MOORO25631EREW25",
+    "numberContact": 555555,
+    "rol": "Admin"
+}
+~~~
+
+Al concluir, la API retorna el Email, el Número de Identidad y el status message de la petición.
+~~~
+{
+    "email": "newuser@gmail.com",
+    "identityNumber": "MOORO25631EREW25",
+    "result": "User created correctly"
+}
+~~~
+
+### PUT user/userId
+
+##### UPDATE USER
+
+A partir de la información que se recibe en el body de la petición se ejecuta una acción.
+
+#### HABILITAR Y DESHABILITAR USUARIOS
+Habilita o deshabilita una cuenta dentro de firebase authentication. (Si una cuenta está deshabilitada no tendrá acceso a la aplicación).
+##### Body de la petición.
+
+~~~
+{
+    "email": "newuser@gmail.com",
+    "disabled": true
+}
+~~~
+Este estatus también se verá reflejado en el perfil del usuario en firestore. cambiando la propiedad “userStatus”.
+
+#### ACTUALIZA EMAIL
+Actualiza el email de un usuario en firebase authentication y en su documento en firestore. Es necesario que el usuario envié su correo actual y su nuevo correo.
+##### Body de la petición.
+~~~
+{
+    "currentEmail": "newuser@gmail.com",
+    "newEmail": "new@email.com"
+}
+~~~
+
+#### ACTUALIZAR INFORMACIÓN DEL USUARIO
+En caso de que se requiera actualizar alguno de los campos que conforman a la información personal del usuario. (name, lastName, numberContact). (Por el momento no es posible actualizar el rol y el número de identificación “identityNumber”).
+##### Body de la petición.
+~~~
+{
+    “name”: “New Name”,
+    “lastName”: “New Last Name”,
+    “numberContact”: 5584852325
+}
+~~~
+
+## CREACIÓN DE MULTIPLES USUARIOS MEDIANTE ARCHIVO .CSV.
+## CREACIÓN DE CONSULTAS Y ASIGNACIÓN DE EXÁMENES.
+## CARGA DE RESULTADOS.
