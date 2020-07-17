@@ -1,3 +1,5 @@
+# [Documentación In-vitro backend API](#documentacion-in-vitro-backend-api)
+
 ## Autenticación de usuarios: Firebase Authentication
 
 Firebase comprende un conjunto de soluciones para el backend que permite agilizar el desarrollo web. Soportado por Google y con una capa gratuita para hacer despliegues en desarrollo, se convirtió en la opción para desarrollar In Vitro dado el tiempo inicial establecido de solo 15 días. FB Authentication nos brindaba otra ventaja y era la seguridad, ya que no teníamos que hacer encriptaciones especiales en la base de datos debido a que la información era manejada por la plataforma.
@@ -24,7 +26,7 @@ Si bien las funcionalidades de Firebase pueden añadirse directamente al Front E
 
 Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar a que el equipo de Front End terminara su parte para probar el código que se iba desarrollando.
 
-# DOCUMENTACIÓN IN-VITRO BACKEND API
+# DOCUMENTACION IN-VITRO BACKEND API
 - ## FEATURES Y RUTAS ##
     - ### Login. ###
         - Local: http://localhost:XXXX/login 
