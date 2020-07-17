@@ -1,6 +1,30 @@
 # Estructura de la base de datos.
 
-La base de datos elegida es no relacional y se divide en 3 colecciones principales:
+Elegimos Firestore como la base de datos del proyecto, ya que el ecosistema de Firebase nos ayudaba a cumplir con los requerimientos del proyecto. 
+Es una base de datos no relacional basada en documentos y la estructuramos de la siguiente manera
+Se divide en 3 colecciones principales:
+#####Users
+#####ClinicHistory
+#####Exams
+En cada una de estás colecciones el usuario tiene su propio documento.
+Y en las collectiones "ClinicHistory" y "Exams" dicho documento del usuario contiene una sub-colección.
+#####ClinicHistory---consults
+#####Exams-----------examsAssigned
+Las sub-collecciones "consults" y "examsAssigned" contendrán cada consulta y examen asignado al usuario. #####(Cada consulta es un documento y los exámenes relacionados a una consulta, también serán un documento.
+
+Estructura de la base de datos en Firestore.
+```
+Firestore 
+        |Collection|        |Document|        |Sub-Collection|     |Sub-Document|
+        +
+        + Users ------------UserDocument
+        +                               
+        +
+        + ClinicHistory-----UserDocument---------Consults----------consultDocument   
+        +                                                                       
+        +                                                                                  
+        + Exams-------------UserDocument-------ExamsAssigned--------examDocument
+```
 
 ### Usuarios
 
