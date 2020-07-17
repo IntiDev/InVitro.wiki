@@ -18,7 +18,7 @@ Y en las collectiones "ClinicHistory" y "Exams" dicho documento del usuario cont
 
 Las sub-collecciones "consults" y "examsAssigned" contendrán cada consulta y examen asignado al usuario. #####(Cada consulta es un documento y los exámenes relacionados a una consulta, también serán un documento.
 
-Estructura de la base de datos en Firestore.
+## Estructura de la base de datos en Firestore.
 ```
 Firestore 
         |Collection|        |Document|        |Sub-Collection|     |Sub-Document|
