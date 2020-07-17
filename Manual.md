@@ -32,7 +32,7 @@ Dado que por ley un usuario tiene derecho a acceder a su historia médica sin im
 
 ## 4. Cargue de información de historia médica
 
-Esta funcionalidad esta habilitada para el rol del médico, quien desde su página de inicio posee un listado de pacientes y simplemente con seleccionar aquel que desea editar, podrá ingresar información relacionada con su consulta médica.
+Esta funcionalidad esta habilitada para el rol del médico, el cuál buscara al paciente a partir de su número de identificación, posteriormente podrá visualizar el historial clínico del paciente e ingresar información para añadir una nueva consulta médica.
 
 ## 5. Cargue de información de exámenes clínicos
 
