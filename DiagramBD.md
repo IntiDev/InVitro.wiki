@@ -51,9 +51,9 @@ const clinicHistory = [
                 "3QUf7iM5zwyhrX1ajsGIe",
                 "i-3hQfn2_8WpFKP63PLNE"
             ],
-            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs"
+            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs",
             "aditionalData": "blabla",
-            "date": "Wed Jul 15 2020",
+            "date": "Wed Jul 15 2020"
         }
     }
 ]
