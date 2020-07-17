@@ -31,15 +31,15 @@ const exams = [
         "exam": {
             "examId": "S4EJLmAfAy8-549ioAb2h",
             "consultId": "16-7-2020-1:45:59",
-            "typeExam": "Sangre"
+            "typeExam": "Sangre",
             "pdfURL": null,
-            "status": false,
+            "status": false
         }
     }
 ]
 ```
 
-### Historia Clínica
+### Historial Clínico
 
 ```json
 const clinicHistory = [
@@ -47,9 +47,9 @@ const clinicHistory = [
         "consultId": "16-7-2020-1:45:59",
         "consult": {
             "consultId": "16-7-2020-1:45:59",
-            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs"
+            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs",
             "aditionalData": "blabla",
-            "date": "Thu Jul 16 2020",
+            "date": "Thu Jul 16 2020"
         }
     }
 ]
