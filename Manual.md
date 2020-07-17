@@ -26,9 +26,9 @@ Al lado se encuentra un botón que permite el cargue de un listado de usuarios p
 ## 2. Actualización de usuarios
 En cada fila de la tabla principal donde se visualizan los usuarios, se encuentra una columna del lado derecho con 2 acciones: Edición e inactivación. Al dar click en **Edición**, la información consignada en la tabla automáticamente pasa a un estado de modificación en el que se pueden cambiar los valores. Una vez terminada la edición se dará aceptar para ingresar los cambios o rechazar para descartarlos.
 
-## 3. Desactivación de usuarios
+## 3. Inhabilitación de usuarios
 
-Dado que por ley un usuario tiene derecho a acceder a su historia médica sin importar si la entidad en la que fue atendido tiene convenio vigente con su prestador actual de servicios médicos, un usuario no puede ser eliminado. En cambio, si se puede proceder a su inactivación, con el fin de que no siga generando solicitudes de servicio que no puedan justificarse adecuadamente. En la parte derecha de cada fila de la lista principal se encuentra la opción **Inactivación** que permite desactivar el usuario seleccionado. La información de este permanecerá en el sistema y podrá ser consultada por cualquiera de los roles.
+Dado que por ley un usuario tiene derecho a acceder a su historia médica sin importar si la entidad en la que fue atendido tiene convenio vigente con su prestador actual de servicios médicos, un usuario no puede ser eliminado. En cambio, si se puede proceder a su inhabilitación, con el fin de que no siga generando solicitudes de servicio que no puedan justificarse adecuadamente. En la parte derecha de cada fila de la lista principal se encuentra la opción **Inhabilitar** que permite desactivar el usuario seleccionado. La información de este permanecerá en el sistema y podrá ser consultada por cualquiera de los roles.
 
 ## 4. Cargue de información de historia médica
 
@@ -36,4 +36,4 @@ Esta funcionalidad esta habilitada para el rol del médico, quien desde su pági
 
 ## 5. Cargue de información de exámenes clínicos
 
-Esta funcionalidad esta habilitada para el rol del bacteriólogo, quien desde su página principal podrá ubicar por número de documento el paciente y el tipo de examen al que le debe cargar los resultados.
+Esta funcionalidad esta habilitada para el rol del bacteriólogo, quien desde su página principal podrá ubicar por número de identificación al paciente y el tipo de examen al que le debe cargar los resultados.
