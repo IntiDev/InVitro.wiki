@@ -24,5 +24,5 @@ Si bien las funcionalidades de Firebase pueden añadirse directamente al Front E
 
 Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar a que el equipo de Front End terminara su parte para probar el código que se iba desarrollando.
 
-#DOCUMENTACIÓN
-# iN-VITRO BACKEND API
+# DOCUMENTACIÓN
+# IN-VITRO BACKEND API
