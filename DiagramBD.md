@@ -5,9 +5,8 @@ Elegimos Firestore como la base de datos del proyecto, ya que el ecosistema de F
 Es una base de datos no relacional basada en documentos y la estructuramos de la siguiente manera.
 
 Se divide en 3 colecciones principales:
-##### Users
-##### ClinicHistory
-##### Exams
+##### |Users|    |clinicHistory|    |Exams|
+
 
 En cada una de estás colecciones el usuario tiene su propio documento.
 
