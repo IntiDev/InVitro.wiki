@@ -30,10 +30,10 @@ const exams = [
         "examId": "3QUf7iM5zwyhrX1ajsGIe",
         "exam": {
             "consultId": "15-7-2020-23:45:9",
-            "status": true,
             "examId": "3QUf7iM5zwyhrX1ajsGIe",
+            "typeExam": "Sangre",
             "pdfURL": "https://firebasestorage.googleapis.com/v0/b/in-vitro-470ae.appspot.com/o/C66ZE-3Og4iRBAQbQIh60.pdf?alt=media",
-            "typeExam": "Sangre"
+            "status": true
         }
     }
 ]
@@ -43,16 +43,18 @@ const exams = [
 
 ```json
 const clinicHistory = [
-    "consultId": "15-7-2020-23:45:9",
-    "consult": {
-        "date": "Wed Jul 15 2020",
+    {
         "consultId": "15-7-2020-23:45:9",
-        "examsId": [
-            "3QUf7iM5zwyhrX1ajsGIe",
-            "i-3hQfn2_8WpFKP63PLNE"
-        ],
-        "aditionalData": "blabla",
-        "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs"
+        "consult": {
+            "consultId": "15-7-2020-23:45:9",
+            "examsId": [
+                "3QUf7iM5zwyhrX1ajsGIe",
+                "i-3hQfn2_8WpFKP63PLNE"
+            ],
+            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs"
+            "aditionalData": "blabla",
+            "date": "Wed Jul 15 2020",
+        }
     }
 ]
 ```
