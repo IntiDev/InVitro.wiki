@@ -27,7 +27,7 @@ const users = [
 ```json
 const exam = [
     {
-        "examId": "3QUf7iM5zwyhrX1ajsGIe",
+        "userId": "MOORO25631EREW25",
         "examsAssigned": [
             {
                 "examId": "3QUf7iM5zwyhrX1ajsGIe",
@@ -49,17 +49,22 @@ const exam = [
 ```json
 const clinicHistory = [
     {
-        "consultId": "15-7-2020-23:45:9",
-        "consult": {
-            "consultId": "15-7-2020-23:45:9",
-            "examsId": [
-                "3QUf7iM5zwyhrX1ajsGIe",
-                "i-3hQfn2_8WpFKP63PLNE"
-            ],
-            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs",
-            "aditionalData": "blabla",
-            "date": "Wed Jul 15 2020"
-        }
+        "userId": "MOORO25631EREW25",
+        "consults": [
+            {
+                "consultId": "15-7-2020-23:45:9",
+                "consult": {
+                    "consultId": "15-7-2020-23:45:9",
+                    "examsId": [
+                        "3QUf7iM5zwyhrX1ajsGIe",
+                        "i-3hQfn2_8WpFKP63PLNE"
+                    ],
+                    "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs",
+                    "aditionalData": "blabla",
+                    "date": "Wed Jul 15 2020"
+                }
+            }
+        ] 
     }
 ]
 ```
