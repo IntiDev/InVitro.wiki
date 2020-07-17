@@ -35,6 +35,11 @@ Firestore
         + Exams-------------UserDocument-------ExamsAssigned--------examDocument
 ```
 
+## Ejemplo de como es el flujo dentro de las colecciones y subcolecciones en **Firestore**.
+
+![firestore flow](https://i.imgur.com/4MmGH1J.gif)
+
+## Colecciones Formato JSON.
 ### Usuarios
 
 ```json
