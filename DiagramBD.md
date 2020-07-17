@@ -7,18 +7,17 @@ La base de datos elegida es no relacional y se divide en 3 colecciones principal
 ```json
 const users = [
     {
-      "userId": 52632563,
-      "userInfo": 
-                {
-                    "documentType": "INE",
-                    "email": "claudia-vasquez@correo.com",
-                    "identityCard": 52632563,
-                    "name": "Claudia",
-                    "lastName": "Vasquez",
-                    "numberContact": "31X XXX XX XX",
-                    "rol": "Patient",
-                    "userStatus": true,
-                }
+        "userId": "MOORO25631EREW25",
+        "UserData": {
+            "lastName": "User",
+            "name": "New",
+            "numberContact": 555555,
+            "email": "newuser@gmail.com",
+            "rol": "Admin",
+            "identityNumber": "MOORO25631EREW25",
+            "userStatus": true,
+            "documentType": "INE"
+        }
     }
 ]
 ```
@@ -28,20 +27,14 @@ const users = [
 ```json
 const exams = [
     {
-      "examId": "grs25dfsT5622asfIOKd",
-      "examData": 
-                {
-                    "dateCreate": "2020-06-28 17:00:00",
-                    "idClinicHistory": "22asfIOKdgrs25dfsT56",
-                    "userId": 52632563,
-                    "pdfId": 1234,
-                    "status": "Pending",
-                    "typeExam":
-                            {
-                                "idTypeExam": 1,
-                                "nameExam": "Blood"
-                            }
-                }
+        "examId": "S4EJLmAfAy8-549ioAb2h",
+        "exam": {
+            "examId": "S4EJLmAfAy8-549ioAb2h",
+            "consultId": "16-7-2020-1:45:59",
+            "typeExam": "Sangre"
+            "pdfURL": null,
+            "status": false,
+        }
     }
 ]
 ```
@@ -51,18 +44,13 @@ const exams = [
 ```json
 const clinicHistory = [
     {
-      "idClinicHistory": "22asfIOKdgrs25dfsT56",
-      "clinicHistoryData": 
-                {
-                    "dateEntry": "2020-06-30 09:00:00",
-                    "idClinicHistory": "22asfIOKdgrs25dfsT56",
-                    "description": "Patient refers strong stomachache, 3 days evolution",
-                    "examRef":
-                            {
-                                "idTypeExam": 1,
-                                "name": "Blood"
-                            }
-                }
+        "consultId": "16-7-2020-1:45:59",
+        "consult": {
+            "consultId": "16-7-2020-1:45:59",
+            "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs"
+            "aditionalData": "blabla",
+            "date": "Thu Jul 16 2020",
+        }
     }
 ]
 ```
