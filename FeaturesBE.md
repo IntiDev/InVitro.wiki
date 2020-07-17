@@ -156,6 +156,8 @@ Habilita o deshabilita una cuenta dentro de firebase authentication. (Si una cue
     "disabled": true
 }
 ~~~
+**Si el valor de disable es "true" entonces se deshabilita al usuario. Si es "false" Entonces se habilita nuevamente.**
+
 Este estatus también se verá reflejado en el perfil del usuario en firestore. cambiando la propiedad “userStatus”.
 
 ### ACTUALIZA EMAIL
@@ -222,7 +224,9 @@ exámenes en el body.
 En el body tendremos la “información de la consulta” que se define por:
 
 **indications: “”**
+
 **aditionalData: ""**
+
 **Y un array de exámenes que podrían ser o no asignados: [ ].**
 
 ##### Body de la Petición
@@ -303,5 +307,7 @@ Esta consulta retornará:
 ![Result response](https://i.imgur.com/wXH1SGH.png)
 
 Al concluir este proceso el archivo estará almacenado en el servicio de **Firebase Storage**
+
+![storage](https://i.imgur.com/Z9eXQuK.png)
 
 Y el status del examen en Firestore cambiará a true. Lo cual activará una **Cloud Function** Para enviar una notificación en tiempo real.
