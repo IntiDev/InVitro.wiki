@@ -26,3 +26,19 @@ Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar 
 
 # DOCUMENTACIÓN
 # IN-VITRO BACKEND API
+- FEATURES Y RUTAS
+    - Login.
+        - Local: http://localhost:XXXX/login 
+        - API: https://invitro-api.herokuapp.com/login
+    - Creación de usuarios.
+        - Local: http://localhost:XXXX/user 
+        - API: https://invitro-api.herokuapp.com/user
+    - Creación de múltiples usuarios mediante archivos .csv.
+        - Local: http://localhost:XXXX/uploadcsv 
+        - API: https://invitro-api.herokuapp.com/uploadcsv
+    - Creación de consultas y Asignación de exámenes.
+        - Local: http://localhost:XXXX/consult
+        - API: https://invitro-api.herokuapp.com/consult
+    - Cargar de resultados.
+        - Local: http://localhost:XXXX/result
+        - API: https://invitro-api.herokuapp.com/result
