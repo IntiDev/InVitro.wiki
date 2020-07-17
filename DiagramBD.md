@@ -25,16 +25,21 @@ const users = [
 ### Exámenes Clínicos
 
 ```json
-const exams = [
+const exam = [
     {
         "examId": "3QUf7iM5zwyhrX1ajsGIe",
-        "exam": {
-            "consultId": "15-7-2020-23:45:9",
-            "examId": "3QUf7iM5zwyhrX1ajsGIe",
-            "typeExam": "Sangre",
-            "pdfURL": "https://firebasestorage.googleapis.com/v0/b/in-vitro-470ae.appspot.com/o/C66ZE-3Og4iRBAQbQIh60.pdf?alt=media",
-            "status": true
-        }
+        "examsAssigned": [
+            {
+                "examId": "3QUf7iM5zwyhrX1ajsGIe",
+                "exam": {
+                    "consultId": "15-7-2020-23:45:9",
+                    "examId": "3QUf7iM5zwyhrX1ajsGIe",
+                    "typeExam": "Sangre",
+                    "pdfURL": "https://firebasestorage.googleapis.com/v0/b/in-vitro-470ae.appspot.com/o/C66ZE-3Og4iRBAQbQIh60.pdf?alt=media",
+                    "status": true
+                }
+            }
+        ]
     }
 ]
 ```
