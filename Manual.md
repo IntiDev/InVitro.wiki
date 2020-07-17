@@ -19,7 +19,7 @@ A través de esta opción se puede ingresar la información para crear otros usu
 ### a. Creación masiva de usuarios
 
 Al lado se encuentra un botón que permite el cargue de un listado de usuarios para su creación. Es importante que el archivo sea de tipo CSV codificación UTF-8. La estructura del archivo (en formato columnas) se señala a continuación
-|name| lastName| documentType| identityCard| email| password|contactNumber| rol|
+|name| lastName| documentType| identityNumber| email| password|numberContact| rol|
 |----|----|----|----|----|----|----|----|
 |Nombres |Apellidos|CC/TI/DNI|Numero de identificación|Correo|> a 6 digitos|Telefono|Rol|
 
