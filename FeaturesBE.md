@@ -29,25 +29,25 @@ Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar 
     - ### Login. ###
         - Local: http://localhost:XXXX/login 
         - API: https://invitro-api.herokuapp.com/login
-    - ### Creación de usuarios. ###
+    - ### [Creación de usuarios](#creacion-de-usuarios) ###
         - Local: http://localhost:XXXX/user 
         - API: https://invitro-api.herokuapp.com/user
-    - ### Creación de múltiples usuarios mediante archivos .csv. ###
+    - ### [Creación de múltiples usuarios mediante archivo csv](#creacion-de-multiples-usuarios-mediante-archivo-csv) ###
         - Local: http://localhost:XXXX/uploadcsv 
         - API: https://invitro-api.herokuapp.com/uploadcsv
-    - ### Creación de consultas y Asignación de exámenes. ###
+    - ### [Creación de consultas y Asignación de exámenes](#creacion-de-consultas-y-asignacion-de-examenes). ###
         - Local: http://localhost:XXXX/consult
         - API: https://invitro-api.herokuapp.com/consult
-    - ### Cargar de resultados. ###
+    - ### [Carga de resultados.](#carga-de-resultados-1) ###
         - Local: http://localhost:XXXX/result
         - API: https://invitro-api.herokuapp.com/result
 
-## CREACIÓN DE USUARIOS.
+## CREACION DE USUARIOS.
 ### Peticiones HTTP
 
 ### GET user/ 
 
-##### LIST USERS
+### LIST USERS
 
 Un simple llamado GET a la ruta “/user” retornará un arreglo “users” con la información de todos los usuarios. (Sin incluir consultas y exámenes que pudiesen tener asignados). En formato JSON.
 ~~~
@@ -72,19 +72,19 @@ Un simple llamado GET a la ruta “/user” retornará un arreglo “users” co
 ~~~
 
 ##### DONDE: 
-email, name, lastName, numberContact: son información personal del paciente.
+**email, name, lastName, numberContact**: son información personal del paciente.
  
-documentType: Es el tipo de identificación personal con la que el usuario realizará su registro.
+**documentType**: Es el tipo de identificación personal con la que el usuario realizará su registro.
 
-identityNumber: Es un número de identificación único presente en el "documentType" del usuario.
+**identityNumber**: Es un número de identificación único presente en el "documentType" del usuario.
 
-rol: Define la función que cumple el usuario dentro de la plataforma. Y sus permisos dentro de la misma.
+**rol**: Define la función que cumple el usuario dentro de la plataforma. Y sus permisos dentro de la misma.
 
-userStatus: Define si el usuario se encuentra vigente dentro de la plataforma. Los usuarios NO DEBEN ser eliminados. Por lo que se tiene la opción de desactivarlos para denegar su acceso al sitio.
+**userStatus**: Define si el usuario se encuentra vigente dentro de la plataforma. Los usuarios NO DEBEN ser eliminados. Por lo que se tiene la opción de desactivarlos para denegar su acceso al sitio.
 
 ### GET user/userId
 
-##### GET ONE USER
+### GET ONE USER
 
 Retorna la información completa de un usuario (es decir, incluye sus consultas y exámenes asignados al paciente).
 
@@ -142,11 +142,11 @@ Al concluir, la API retorna el Email, el Número de Identidad y el status messag
 
 ### PUT user/userId
 
-##### UPDATE USER
+### UPDATE USER
 
 A partir de la información que se recibe en el body de la petición se ejecuta una acción.
 
-#### HABILITAR Y DESHABILITAR USUARIOS
+### HABILITAR Y DESHABILITAR USUARIOS
 Habilita o deshabilita una cuenta dentro de firebase authentication. (Si una cuenta está deshabilitada no tendrá acceso a la aplicación).
 ##### Body de la petición.
 
@@ -158,7 +158,7 @@ Habilita o deshabilita una cuenta dentro de firebase authentication. (Si una cue
 ~~~
 Este estatus también se verá reflejado en el perfil del usuario en firestore. cambiando la propiedad “userStatus”.
 
-#### ACTUALIZA EMAIL
+### ACTUALIZA EMAIL
 Actualiza el email de un usuario en firebase authentication y en su documento en firestore. Es necesario que el usuario envié su correo actual y su nuevo correo.
 ##### Body de la petición.
 ~~~
@@ -168,7 +168,7 @@ Actualiza el email de un usuario en firebase authentication y en su documento en
 }
 ~~~
 
-#### ACTUALIZAR INFORMACIÓN DEL USUARIO
+### ACTUALIZAR INFORMACIÓN DEL USUARIO
 En caso de que se requiera actualizar alguno de los campos que conforman a la información personal del usuario. (name, lastName, numberContact). (Por el momento no es posible actualizar el rol y el número de identificación “identityNumber”).
 ##### Body de la petición.
 ~~~
@@ -179,6 +179,129 @@ En caso de que se requiera actualizar alguno de los campos que conforman a la in
 }
 ~~~
 
-## CREACIÓN DE MULTIPLES USUARIOS MEDIANTE ARCHIVO .CSV.
-## CREACIÓN DE CONSULTAS Y ASIGNACIÓN DE EXÁMENES.
+## CREACION DE MULTIPLES USUARIOS MEDIANTE ARCHIVO CSV.
+### POST CSV FILE
+### POST /uploadcsv
+
+La creación de múltiples usuarios se hace mediante un archivo con extensión “.csv” con el siguiente formato, donde las columnas son los campos de cada usuario y en las filas se encuentran los valores de dichos campos.
+|name| lastName| documentType| identityNumber| email| password|numberContact| rol|
+|----|----|----|----|----|----|----|----|
+|Nombres |Apellidos|CC/TI/DNI|Numero de identificación|Correo|> a 6 digitos|Telefono|Rol|
+
+**Ejemplo de como debe estar el archivo .CSV**
+
+![CSV example](https://i.imgur.com/bc8dG1E.png)
+
+Este archivo csv debe ser enviado en formato “form-data”. Donde el Key tiene el valor de **“usersCSV”**.Y el archivo csv como value.
+
+![csv form-data](https://i.imgur.com/0OAJVEb.png)
+
+Por cada usuario dentro del archivo .csv. Se realizan los mismos procesos que en la 
+creación de un usuario. 
+
+Como respuesta se obtiene el email de cada usuario y el status de su creación.
+~~~
+{
+    "data": [
+        {
+            "email": "another@user.com",
+            "result": "Successfully created"
+        }
+    ],
+    "message": "users created correctly"
+}
+~~~
+
+## CREACION DE CONSULTAS Y ASIGNACION DE EXAMENES.
+### CREAR CONSULTA
+### POST /consult/userId
+
+Este método se comporta de manera distinta dependiendo de si recibe 
+exámenes en el body. 
+
+En el body tendremos la “información de la consulta” que se define por:
+
+**indications: “”**
+**aditionalData: ""**
+**Y un array de exámenes que podrían ser o no asignados: [ ].**
+
+##### Body de la Petición
+~~~
+{
+    "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs",
+    "aditionalData": "blabla",
+    "exams": [
+        {      
+            "type": "Sangre"
+        },
+            {
+            "type": "Glucosa"
+        }
+    ]	
+}
+~~~
+
+En caso de recibir un array de exámenes como se muestra en el código anterior.
+La petición responderá con el id de la consulta y el/los id de cada examen.
+
+![/Consult response](https://i.imgur.com/5AfyxdW.png)
+
+A continuación, al documento del historial clínico del usuario. se le creará un
+subDocumento dentro de una subcolección llamada “consults”que contendrá
+la información de la consulta.
+
+~~~
+Firestore 
+        + |Collection|      |Document|       |Sub-Collection|      |Sub-Document|
+        +
+        + ClinicHistory-----UserDocument---------Consults----------consultDocument   
+        +                                                                       
+        +                                                                                  
+        + Exams-------------UserDocument-------ExamsAssigned--------examDocument
+~~~
+
+Visualmente En Firestore.
+
+**consults**
+
+![Consults Firestore](https://i.imgur.com/BuE6RC1.png)
+
+**examsAssigned**
+
+![ExamsAssigned Firestore](https://i.imgur.com/0CdxFKN.png)
+
+Ahora… En caso de que no haya exámenes por asignar, se deberá mandar **exams** como un **array vacío** [ ]; Y solo la información de la consulta.
+
+##### Body de la petición
+~~~
+{
+    "indications": "Favor de acudir al área de exámenes clínico en 
+    ayunas de más de 6hrs",
+    "aditionalData": "blabla",
+    "exams": [ ]	
+} 
+~~~
+
+En este caso solo se creará la consulta dentro del historial clínico del usuario. Como se vio anteriormente. Y no se creará ningún documento dentro de los exámenes del usuario.
+
 ## CARGA DE RESULTADOS.
+
+### POST RESULTS
+### POST /result/userId
+
+Esa petición recibe dos valores en el form-data:
+- results → Archivo de los resultados de un examen en formato .pdf.
+- examId → Id del exámen al que se le están asignando los resultados.
+
+![Result form-data](https://i.imgur.com/TQnP380.png)
+
+Esta consulta retornará:
+- userId: Número de identificación (identityNumber) del usuario.
+- ExamId: El id del examen al cual le fueron asignados los resultados.
+- downloadURL: Es la url de descarga para el archivo .pdf
+
+![Result response](https://i.imgur.com/wXH1SGH.png)
+
+Al concluir este proceso el archivo estará almacenado en el servicio de **Firebase Storage**
+
+Y el status del examen en Firestore cambiará a true. Lo cual activará una **Cloud Function** Para enviar una notificación en tiempo real.
