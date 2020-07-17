@@ -19,9 +19,9 @@ A través de esta opción se puede ingresar la información para crear otros usu
 ### a. Creación masiva de usuarios
 
 Al lado se encuentra un botón que permite el cargue de un listado de usuarios para su creación. Es importante que el archivo sea de tipo CSV codificación UTF-8. La estructura del archivo (en formato columnas) se señala a continuación
-|name| lastName| documentType| identityCard| email| numberContact| rol|
+|name| lastName| documentType| identityCard| email| password|contactNumber| rol|
 |----|----|----|----|----|----|----|
-|Nombres |Apellidos|CC/TI/DNI|Numero de identificación|Teléfono|Correo|Rol|
+|Nombres |Apellidos|CC/TI/DNI|Numero de identificación|Correo|> a 6 digitos|Telefono|Rol|
 
 ## 2. Actualización de usuarios
 En cada fila de la tabla principal donde se visualizan los usuarios, se encuentra una columna del lado derecho con 2 acciones: Edición e inactivación. Al dar click en **Edición**, la información consignada en la tabla automáticamente pasa a un estado de modificación en el que se pueden cambiar los valores. Una vez terminada la edición se dará aceptar para ingresar los cambios o rechazar para descartarlos.
