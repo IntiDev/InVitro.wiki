@@ -37,9 +37,12 @@ Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar 
     - ### [Creación de múltiples usuarios mediante archivo csv](#creacion-de-multiples-usuarios-mediante-archivo-csv) ###
         - Local: http://localhost:XXXX/uploadcsv 
         - API: https://invitro-api.herokuapp.com/uploadcsv
-    - ### [Creación de consultas y Asignación de exámenes](#creacion-de-consultas-y-asignacion-de-examenes). ###
+    - ### [Creación de consultas](#creacion-de-consultas). ###
         - Local: http://localhost:XXXX/consult
         - API: https://invitro-api.herokuapp.com/consult
+    - ### [Asignación de exámenes](#asignacion-de-examenes). ###
+        - Local: http://localhost:XXXX/exam
+        - API: https://invitro-api.herokuapp.com/exam
     - ### [Carga de resultados.](#carga-de-resultados-1) ###
         - Local: http://localhost:XXXX/result
         - API: https://invitro-api.herokuapp.com/result
@@ -216,41 +219,26 @@ Como respuesta se obtiene el email de cada usuario y el status de su creación.
 }
 ~~~
 
-## CREACION DE CONSULTAS Y ASIGNACION DE EXAMENES.
+## CREACION DE CONSULTAS.
 ### CREAR CONSULTA
 ### POST /consult/userId
 
-Este método se comporta de manera distinta dependiendo de si recibe 
-exámenes en el body. 
-
 En el body tendremos la “información de la consulta” que se define por:
 
-**indications: “”**
-
-**aditionalData: ""**
-
-**Y un array de exámenes que podrían ser o no asignados: [ ].**
+**details**: Define toda la información relevante a consideración del médico que recaude a lo largo de la consulta.
 
 ##### Body de la Petición
 ~~~
 {
-    "indications": "Favor de acudir al área de exámenes clinico en ayunas de más de 6hrs",
-    "aditionalData": "blabla",
-    "exams": [
-        {      
-            "type": "Sangre"
-        },
-            {
-            "type": "Glucosa"
-        }
-    ]	
+    "details": "El paciente presenta dolor de estomago frecuente..."	
 }
 ~~~
 
-En caso de recibir un array de exámenes como se muestra en el código anterior.
-La petición responderá con el id de la consulta y el/los id de cada examen.
+En caso de que la consulta se cree exitosamente. La petición responderá con:
+- userId: id del usuario al que se le asigno la consulta.
+- consultId: Id de la consulta que se acaba de crear.
 
-![/Consult response](https://i.imgur.com/5AfyxdW.png)
+![Consult response](https://i.imgur.com/9t7oUrJ.png)
 
 A continuación, al documento del historial clínico del usuario. se le creará un
 subDocumento dentro de una subcolección llamada “consults”que contendrá
@@ -261,34 +249,53 @@ Firestore
         + |Collection|      |Document|       |Sub-Collection|      |Sub-Document|
         +
         + ClinicHistory-----UserDocument---------Consults----------consultDocument   
-        +                                                                       
-        +                                                                                  
-        + Exams-------------UserDocument-------ExamsAssigned--------examDocument
 ~~~
 
 Visualmente En Firestore.
 
 **consults**
 
-![Consults Firestore](https://i.imgur.com/BuE6RC1.png)
+![Consults Firestore](https://i.imgur.com/IltDjjx.png)
 
-**examsAssigned**
+## ASIGNACION DE EXAMENES.
+### ASIGNAR EXÁMEN.
+### POST exam/userId
 
-![ExamsAssigned Firestore](https://i.imgur.com/0CdxFKN.png)
+Dentro del body enviaremos la información que define al examen clínico: 
 
-Ahora… En caso de que no haya exámenes por asignar, se deberá mandar **exams** como un **array vacío** [ ]; Y solo la información de la consulta.
+- **Indications**: Son las indicaciones que el médico le asigne al paciente
+- **AditionalData**: Información menos relevante que el médico considere añadir al examen (Puede ser enviado como **null**) 
+- **type**: define el tipo de examen que el médico le esta asignando al paciente
 
-##### Body de la petición
+##### Body de la petición.
 ~~~
 {
-    "indications": "Favor de acudir al área de exámenes clínico en 
-    ayunas de más de 6hrs",
-    "aditionalData": "blabla",
-    "exams": [ ]	
-} 
+    "indications": "Favor de acudir al área de exámenes clínico en ayunas de más de 6hrs",
+    "aditionalData": "Seguir con el tratamiento asignado previamente",
+    "type": "sangre"
+}
 ~~~
 
-En este caso solo se creará la consulta dentro del historial clínico del usuario. Como se vio anteriormente. Y no se creará ningún documento dentro de los exámenes del usuario.
+En caso de que el examen se asigne correctamente. La petición responderá con: 
+- userId: id del usuario al cual se le asigno el examen.
+- examId: id del examen que acaba de ser asignado al usuario.
+
+![Exam assigend](https://i.imgur.com/YqlM1Mz.png)
+
+A continuación, al documento de los exámenes del usuario. se le creará un
+subDocumento dentro de una subcolección llamada “examsAssigned”que contendrá
+la información del examen que se acaba de asignar.
+
+~~~
+Firestore 
+        + |Collection|      |Document|       |Sub-Collection|      |Sub-Document|
+        +
+        + Exam-----UserDocument---------examsAssigned----------ExamDocument   
+~~~
+
+Visualmente en Firestore.
+
+![ExamsAssigned Firestore](https://i.imgur.com/wpIrKUh.png)
 
 ## CARGA DE RESULTADOS.
 
