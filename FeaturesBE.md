@@ -28,7 +28,7 @@ Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar 
 
 # DOCUMENTACION IN-VITRO BACKEND API
 - ## FEATURES Y RUTAS ##
-    - ### Login. ###
+    - ### [Login](#login-1). ###
         - Local: http://localhost:XXXX/login 
         - API: https://invitro-api.herokuapp.com/login
     - ### [Creación de usuarios](#creacion-de-usuarios) ###
@@ -46,6 +46,33 @@ Para el testing, nos apoyamos con Postman, de manera que no tuvimos que esperar 
     - ### [Carga de resultados.](#carga-de-resultados-1) ###
         - Local: http://localhost:XXXX/result
         - API: https://invitro-api.herokuapp.com/result
+
+## LOGIN.
+### INICIAR SESIÓN Y CERRAR SESIÓN
+### POST /login
+
+En caso de recibir un email y un password en el body de la petición. La petición realizará la acción de **Inicio de sesión**
+
+**Si no recibe nada en el body. Por defecto la sesión se cerrará**
+
+Body de la petición **Inicio de sesión**
+~~~
+{
+    "email": "newuser@gmail.com",
+    "password": "123456"
+}
+~~~
+
+En caso de que el inicio de sesión sea exitoso. La petición responderá con:
+- email: Email del usuario que inició sesión.
+- rol: rol del usuario dentro de la plataforma. 
+
+![Login](https://i.imgur.com/D6kmQHR.png)
+
+En caso de no haber body. La sesión se cierra, respondiendo con:
+- message: mensaje de que la sesión fue cerrada.
+
+![log out](https://i.imgur.com/AxF9AEX.png)
 
 ## CREACION DE USUARIOS.
 ### Peticiones HTTP
