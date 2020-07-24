@@ -1,6 +1,6 @@
 ## 0. Ingreso a la aplicación
 
-El acceso a la aplicación es el mismo para todos los usuarios y se realiza a través del link: http://invitro.intidev.info/
+El acceso a la aplicación es el mismo para todos los usuarios y se realiza a través del link: https://invitro.videliapps.com/
 
 ## 1. Creación de usuarios
 
