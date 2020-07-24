@@ -7,55 +7,55 @@ Después de haber tenido sesión de feedback de la primera versión de las vista
 A continuación se muestran algunas de las vistas en su versión desktop y mobile:
 
 ### Pagina de Login
-![Vista de Login](http://resource.intidev.info/InVitro/Frames/01_Login.png)
+![Vista de Login](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/01_Login.png)
 
 ### Home del Administrador
-![Home Administrador](http://resource.intidev.info/InVitro/Frames/02_Admin_view.png)
+![Home Administrador](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/02_Admin_view.png)
 
 ### Registro de Usuarios (Administrador)
-![Registro Usuarios](http://resource.intidev.info/InVitro/Frames/05_Admin_registroPac.png)
+![Registro Usuarios](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/05_Admin_registroPac.png)
 
 ### Modal para Confirmación (Administrador)
-![Modal Confirmación](http://resource.intidev.info/InVitro/Frames/10_Delete.png)
+![Modal Confirmación](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/10_Delete.png)
 
 ### Home del Bacteriólogo
-![Home Bacteriólogo](http://resource.intidev.info/InVitro/Frames/11_Bacteriologo.png)
+![Home Bacteriólogo](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/11_Bacteriologo.png)
 
 ### Página para Búsqueda de Exámenes (Bacteriólogo)
-![Búsqueda Exámenes](http://resource.intidev.info/InVitro/Frames/12_Bacteriologo_result.png)
+![Búsqueda Exámenes](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/12_Bacteriologo_result.png)
 
 ### Página para Cargar Resultados de Exámenes Médicos (Bacteriólogo)
-![Cargar Resultados](http://resource.intidev.info/InVitro/Frames/13_Bacteriologo_exams.png)
+![Cargar Resultados](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/13_Bacteriologo_exams.png)
 
 ### Página para Búsqueda de Pacientes (Médico)
-![Búsqueda Pacientes](http://resource.intidev.info/InVitro/Frames/14_Medico.png)
+![Búsqueda Pacientes](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/14_Medico.png)
 
 ### Historia Clínica de Paciente (Médico)
-![Historia Clínica](http://resource.intidev.info/InVitro/Frames/15_Medico_infoPAc.png)
+![Historia Clínica](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/15_Medico_infoPAc.png)
 
 ### Página para Asignar Exámenes Médicos al Paciente (Médico)
-![Asignar Exámenes](http://resource.intidev.info/InVitro/Frames/16_Medico_exams.png)
+![Asignar Exámenes](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/16_Medico_exams.png)
 
 ### Modal para Seleccionar Examen Médico (Médico)
-![Seleccionar Exámen](http://resource.intidev.info/InVitro/Frames/17_Medico_formEx.png)
+![Seleccionar Exámen](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/17_Medico_formEx.png)
 
 ### Home del Paciente
-![Home Paciente](http://resource.intidev.info/InVitro/Frames/18_Paciente.png)
+![Home Paciente](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/18_Paciente.png)
 
 ### Pagina para Visualización y Descarga de Resultados Médicos
-![Resultados Médicos](http://resource.intidev.info/InVitro/Frames/19_Paciente_exams.png)
+![Resultados Médicos](http://intidev.videliapps.com/resource.intidev.info/InVitro/Frames/19_Paciente_exams.png)
 
 ## Design system
 
 ### Type system
 Se trabajará con la misma guia  que sugiere [Material Design](https://material.io/design/typography/the-type-system.html#type-scale).
 
-![Type system](http://resource.intidev.info/InVitro/Type%20system.png "Type system")
+![Type system](http://intidev.videliapps.com/resource.intidev.info/InVitro/Type%20system.png "Type system")
 
 
 ### Color palette
 ___
-![Color palette](http://resource.intidev.info/InVitro/Color%20palette.jpg "PColor palette")
+![Color palette](http://intidev.videliapps.com/resource.intidev.info/InVitro/Color%20palette.jpg "PColor palette")
 
 ### Icons
 
