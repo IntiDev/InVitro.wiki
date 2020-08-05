@@ -17,7 +17,8 @@
 |[Ricardo Agustin Morán Rivas](https://github.com/agustinmoranr)|
 |:----|
 ||
-| A cargo de: <ul><li>CRUD de usuarios individuales y de exámenes</li><li>Desarrollar Cloud Function para recibir notificaciones en tiempo real</li><li>Código para creación y descargue de resultados en PDF</li><li>Integración de códigos de los diferentes desarrolladores Backend</li></ul>|
+| A cargo de: <ul><li>CRUD de usuarios individuales</li><li>Desarrollar Cloud Function para recibir notificaciones en tiempo real</li><li>Almacenar resultados en formato PDF en Firebase Storage y generar URL de descarga.</li><li>Creación de consultas</li><li>Creación de Exámenes</li><li>Integración de códigos de los diferentes desarrolladores Backend</li>
+</ul>|
 
 |[Jeisson Misnaza](https://github.com/Jmisnaza)|
 |:----|
